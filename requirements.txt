@@ -1,0 +1,28 @@
+# ---- Milestone 1 (this delivery): ingestion + preprocessing ----------
+pymupdf>=1.24        # PDF parsing
+python-pptx>=0.6.23  # PPTX parsing
+nbformat>=5.10        # Jupyter notebook parsing
+spacy>=3.7            # tokenization, lemmatization, sentence splitting
+nltk>=3.8              # SnowballStemmer (rule-based, no data download needed)
+
+# ---- Milestone 2: embeddings + retrieval (agentic RAG) ----------------
+sentence-transformers>=3.0   # local embedding model
+qdrant-client>=1.10          # Qdrant Cloud vector store
+
+# ---- Milestone 3: agent orchestration ----------------------------------
+langgraph>=0.2
+langchain-core>=0.3
+
+# ---- Milestone 4: interface ---------------------------------------------
+streamlit>=1.37
+
+# ---- Application database -------------------------------------------------
+SQLAlchemy>=2.0
+psycopg[binary]>=3.2  # PostgreSQL driver used by SQLAlchemy
+
+# ---- Utilities ------------------------------------------------------------
+python-dotenv>=1.0
+
+# After installing, also run:
+#   python -m spacy download en_core_web_sm
+truststore

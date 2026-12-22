@@ -1,0 +1,207 @@
+{
+  "dbscan": {
+    "exam": "midterm1",
+    "max_points": 10,
+    "lecture": "Lecture 5.pdf",
+    "text": "Consider the following one-dimensional dataset A=1, B=2, C=3, D=4, E=7, F=12, G=13 to be clustered with DBSCAN using the L2 distance, Eps = 1.5 and MinPts = 2. (a) Define core, border and noise points, and briefly describe how DBSCAN builds a cluster starting from a core point. (b) Classify every point as core, border or noise, and give the resulting clusters. (c) DBSCAN is sensitive to its parameters Eps and MinPts. Explain why this is a problem (e.g. what happens if Eps is much too large or much too small). State one further limitation of DBSCAN. (d) Unlike K-Means, DBSCAN does not require the number of clusters as input. Explain why, and explain why it can find clusters of arbitrary shape. (e) Suppose an outlier with value 100 is added to the dataset. Explain, without computing, how DBSCAN would treat this point and compare with what K-Means would do. (f) Suppose the data contain one very dense cluster and one very sparse cluster. Explain why a single value of Eps may fail, and name an algorithm that handles this situation better.",
+    "reference": {
+      "a": "Core point: has at least MinPts points (including itself) within its Eps-neighborhood. Border point: has fewer than MinPts points in its Eps-neighborhood but lies within the Eps-neighborhood of a core point. Noise point: is neither a core nor a border point. DBSCAN starts from a core point and expands its cluster by adding density-reachable points; neighboring core points expand the cluster further.",
+      "b": "MinPts includes the point itself. Number of points in each Eps-neighborhood: A 2, B 3, C 3, D 2, E 1, F 2, G 2. Core: A, B, C, D, F, G. Noise: E. There are no border points. Cluster 1: {A, B, C, D}; Cluster 2: {F, G}; Noise: {E}.",
+      "c": "DBSCAN depends heavily on Eps and MinPts. If Eps is too small, many points become noise or clusters become fragmented. If Eps is too large, separate clusters may merge into one large cluster. Another limitation: DBSCAN struggles with clusters having significantly different densities.",
+      "d": "DBSCAN discovers the number of clusters automatically from the density structure of the data; K does not need to be specified. It connects neighboring core points and their density-reachable points. Unlike K-Means, it does not rely on distances to centroids or spherical cluster assumptions, so it can identify arbitrarily shaped clusters, such as rings, elongated structures or irregular groups.",
+      "e": "DBSCAN: the point at 100 has no sufficiently dense neighborhood, so it is classified as noise and the existing clusters remain unchanged. K-Means: the point must be assigned to one of the clusters; its extreme value pulls the corresponding centroid towards 100, which may distort the cluster center and change other assignments.",
+      "f": "DBSCAN uses a single global Eps value. If Eps is small enough for the dense cluster, points in the sparse cluster may become noise; if Eps is increased for the sparse cluster, the dense cluster may connect to other points or separate clusters may merge. OPTICS or HDBSCAN are suitable alternatives because they better identify clusters with varying densities."
+    },
+    "reference_v1": {
+      "a": "A core point has at least MinPts neighbours within radius Eps (the point itself is not counted). A border point has fewer than MinPts neighbours but lies within Eps of a core point. A noise point is neither. DBSCAN starts from an unvisited core point, adds all its Eps-neighbours to the cluster, and keeps expanding from every core point it adds (chain reaction); border points join the cluster but do not expand it.",
+      "b": "Neighbours within 1.5: A{B}, B{A,C}, C{B,D}, D{C}, E{}, F{G}, G{F}. Core: B, C. Border: A, D. Noise: E, F, G. One cluster {A, B, C, D}.",
+      "c": "If Eps is too small most points become noise and real clusters break apart; if it is too large separate clusters and noise merge into one cluster (the same holds for MinPts). Further limitation: it struggles with clusters of varying density (also high cost, O(n^2) without an index, and hard to parameterise).",
+      "d": "Clusters emerge from connected dense regions, so their number is not fixed in advance. Because clusters grow by chaining Eps-neighbourhoods, they can follow any shape, whereas K-Means assigns points to the nearest centroid and therefore favours spherical clusters.",
+      "e": "DBSCAN: 100 has no neighbour within Eps, so it is labelled noise and the clusters do not change. K-Means must put it in a cluster: it pulls a centroid towards itself (here it would end up alone in one cluster with all other points in the other), distorting the partition.",
+      "f": "A dense cluster needs a small Eps and a sparse one a large Eps: one value either breaks the sparse cluster into noise or merges the dense region with other points. OPTICS (or HDBSCAN) handles varying densities better."
+    },
+    "note": "reference_v1 assumed a point does not count itself in MinPts (guessed from a 10/10 paper); the professor's official solution counts it, so 'reference' was replaced by the official solution (run v2)."
+  },
+  "kmeans": {
+    "exam": "midterm1",
+    "max_points": 10,
+    "lecture": "Lecture 5.pdf",
+    "text": "Consider the following one-dimensional dataset X = {1, 2, 3, 8, 9, 10} to be clustered with K-Means (K = 2) using the L2 distance. Initial centers are mu1 = 1 and mu2 = 4. (a) Briefly describe the steps of the K-Means algorithm, including its stopping criterion. (b) Run the algorithm until convergence. For each iteration, give the cluster assignment of every point and the updated centers. (c) K-Means is sensitive to the initialization of its centers. Explain why this is a problem and describe one way to reduce it. State one further limitation of K-Means. (d) Which objective K-Means minimizes, why it always converges, and why it may stop at a local rather than the best solution. (e) How an outlier at 100 would affect the centers and the partition, with no computing needed. (f) How to choose K when it isn't known.",
+    "reference": {
+      "a": "Choose K initial centers; assign every point to its nearest center (L2); recompute each center as the mean of its points; repeat until the assignments (or centers) no longer change or a maximum number of iterations is reached.",
+      "b": "Iteration 1 (centers 1, 4): {1,2} and {3,8,9,10}; new centers 1.5 and 7.5. Iteration 2: {1,2,3} and {8,9,10}; new centers 2 and 9. Iteration 3: same assignment, centers unchanged: stop.",
+      "c": "Different initial centers can lead to different final partitions (local minima), so results are not reliable. Reduce it by running several random initialisations and keeping the lowest within-cluster sum of squares, or by k-means++. Further limitation: K must be chosen in advance; it assumes spherical, similar-size clusters; it is sensitive to outliers.",
+      "d": "It minimises the within-cluster sum of squared distances to the centers (WCSS). Neither the assignment step nor the update step can increase it and there are finitely many partitions, so it converges. It is a greedy descent, so it stops at the local minimum reached from its initialisation; finding the global optimum is NP-hard.",
+      "e": "The outlier pulls the center of its cluster far towards 100; with K = 2 it would likely form a cluster on its own {100} while all other points share one cluster, destroying the natural two-group partition.",
+      "f": "Run K-Means for several K and compare: elbow method on WCSS, silhouette, Davies-Bouldin or Calinski-Harabasz index, stability; also use domain knowledge."
+    }
+  },
+  "correlation": {
+    "exam": "midterm2",
+    "lecture": "Lecture 3.pdf",
+    "mode": "whole",
+    "max_points": 5,
+    "text": "Explain the difference between statistical association (correlation) and causality. Why does a strong correlation between two variables not necessarily imply that one causes the other? In your answer: (a) define both terms clearly; (b) give a concrete real-world example of a spurious correlation; and (c) explain the role of external (confounding) variables in misleading interpretations.",
+    "reference": {
+      "all": "(a) Correlation (statistical association) means two variables vary together: high values of X tend to go with high (positive) or low (negative) values of Y; it can be measured, e.g. with Pearson's r. Causality means that changing X produces a change in Y. An association can come from X causing Y, Y causing X, or an external variable Z causing both, so correlation alone does not prove causality; only a randomized experiment can establish it. (b) Spurious correlation example: January and June temperatures of cities are strongly correlated, but one month cannot cause the other; latitude drives both. Another: ice-cream sales and drownings rise together because of hot weather. (c) A confounding variable Z influences both X and Y and creates an association between them without a causal link; if Z is ignored, one wrongly concludes that X causes Y."
+    }
+  },
+  "pearson_spearman": {
+    "exam": "midterm2",
+    "lecture": "Lecture 3.pdf",
+    "mode": "whole",
+    "max_points": 5,
+    "text": "Compare and contrast the Pearson and Spearman correlation coefficients. In your answer address the following three points: (a) State what type of relationship each coefficient is designed to measure and give the formula (or definition) of each; (b) State the value range of each coefficient and explain what the boundary values represent; and (c) Describe a concrete scenario in which Spearman's coefficient would be more appropriate than Pearson's, and justify your choice.",
+    "reference": {
+      "all": "(a) Pearson measures the strength and direction of a linear relationship: r = Cov(X,Y) / (sx sy). Spearman measures a monotonic (possibly non-linear) relationship: it is the Pearson correlation of the ranks, rs = 1 - 6 sum(d^2) / (n(n^2 - 1)). (b) Both range from -1 to +1. +1 = perfect positive linear (Pearson) or perfectly increasing monotonic (Spearman) relationship; -1 = perfect negative / perfectly decreasing; 0 = no linear (Pearson) or no monotonic (Spearman) relationship, which does not mean the variables are independent. (c) Spearman is better when the relationship is monotonic but not linear (e.g. y = x^3 or exponential growth), when the data are ranks or ordinal (e.g. IQ rank vs hours of TV), or when there are outliers, because ranks limit their influence."
+    }
+  },
+  "gd_slr": {
+    "exam": "gd",
+    "lecture": "Gradient descent",
+    "max_points": 10,
+    "points": {
+      "a": 2,
+      "b": 2,
+      "c": 2,
+      "d": 2,
+      "e": 2
+    },
+    "text": "Gradient descent for simple linear regression. Consider the two training observations (x1, y1) = (1, 3) and (x2, y2) = (2, 5). Using y_hat = w0 + w1 x, the mean squared error, w0(0) = 0, w1(0) = 0 and a learning rate eta = 0.05: (a) Write the partial derivatives dL/dw0 and dL/dw1 for this dataset. (b) Calculate both gradients at the initial weights and perform the first gradient-descent update. (c) Calculate the predictions, residuals, gradients and updated weights for the second iteration. (d) Calculate the MSE before the first update and after the first update. What does the change tell you about this gradient-descent step? (e) Explain what may happen if eta is too large, and why feature scaling can help gradient descent. Show the intermediate calculations; answers containing only the final weights won't be credited.",
+    "reference": {
+      "a": "L = (1/n) sum (yi - w0 - w1 xi)^2 with n = 2. dL/dw0 = -(2/n) sum (yi - y_hat_i) and dL/dw1 = -(2/n) sum (yi - y_hat_i) xi. For this dataset: dL/dw0 = 2 w0 + 3 w1 - 8 and dL/dw1 = 3 w0 + 5 w1 - 13.",
+      "b": "At w0 = w1 = 0 the predictions are 0 and the residuals are 3 and 5. dL/dw0 = -(3 + 5) = -8, dL/dw1 = -(3*1 + 5*2) = -13. Update w = w - eta * gradient: w0(1) = 0 - 0.05(-8) = 0.4, w1(1) = 0 - 0.05(-13) = 0.65.",
+      "c": "Predictions with w0 = 0.4, w1 = 0.65: y_hat1 = 1.05, y_hat2 = 1.7. Residuals: e1 = 3 - 1.05 = 1.95, e2 = 5 - 1.7 = 3.3. Gradients: dL/dw0 = -(1.95 + 3.3) = -5.25, dL/dw1 = -(1.95*1 + 3.3*2) = -8.55. Updated weights: w0(2) = 0.4 + 0.05*5.25 = 0.6625, w1(2) = 0.65 + 0.05*8.55 = 1.0775.",
+      "d": "MSE before the first update = (3^2 + 5^2)/2 = 17. MSE after the first update = (1.95^2 + 3.3^2)/2 = 7.35. The MSE decreased, so the step moved the weights towards the minimum of the loss; the learning rate is small enough for the loss to go down.",
+      "e": "If eta is too large the updates overshoot the minimum: the loss oscillates or even increases and gradient descent diverges instead of converging. Feature scaling puts the features on similar scales, so the loss contours are rounder instead of long narrow valleys; the gradient points more directly at the minimum, one learning rate suits all weights, and gradient descent converges faster and more stably."
+    }
+  },
+  "cluster_eval": {
+    "exam": "cluster",
+    "lecture": "Text Mining (cluster evaluation)",
+    "max_points": 7,
+    "points": {
+      "a": 2,
+      "b": 1.5,
+      "c": 1.5,
+      "d": 2
+    },
+    "text": "Cluster evaluation. An online platform applies a clustering algorithm to group 8 customer reviews into two clusters. A. Internal evaluation - Silhouette coefficient. For four selected reviews, the average distance to the other members of the same cluster, a, and the average distance to the nearest other cluster, b, are: R1 a = 1, b = 4; R2 a = 2, b = 5; R3 a = 3, b = 6; R4 a = 4, b = 8. (a) Calculate the silhouette coefficient for each review. (b) Calculate the average silhouette coefficient of the four reviews and briefly interpret the result. B. External evaluation - Purity. The actual categories of the reviews are known. The distribution of the categories across the two clusters is: Cluster 1: Technology 4, Health 0; Cluster 2: Technology 1, Health 3. (c) Calculate the purity of the clustering. (d) Explain the difference between internal and external cluster evaluation. What does each measure?",
+    "reference": {
+      "a": "s = (b - a) / max(a, b). R1: (4 - 1)/4 = 0.75; R2: (5 - 2)/5 = 0.6; R3: (6 - 3)/6 = 0.5; R4: (8 - 4)/8 = 0.5.",
+      "b": "Average = (0.75 + 0.6 + 0.5 + 0.5)/4 = 2.35/4 = 0.5875. All values are positive, so each review is closer to its own cluster than to the nearest other cluster; about 0.59 means a reasonably good, clearly separated clustering, but not perfect (1 would be ideal, 0 = on the border between clusters).",
+      "c": "Purity = (sum of the majority class count in each cluster) / N = (4 + 3)/8 = 7/8 = 0.875.",
+      "d": "Internal evaluation uses only the data and the cluster assignments, no true labels: it measures cluster quality from the geometry, i.e. cohesion (how compact each cluster is) and separation (how far clusters are from each other), e.g. the silhouette coefficient. External evaluation compares the clusters with known ground-truth labels: it measures how well the clusters agree with the true categories, e.g. purity, NMI, ARI."
+    }
+  },
+  "lda_A": {
+    "exam": "topic",
+    "lecture": "Text Mining (topic modeling)",
+    "max_points": 10,
+    "points": {
+      "a": 1,
+      "b": 2,
+      "c": 2,
+      "d": 2,
+      "e": 1,
+      "f": 2
+    },
+    "text": "Topic modeling. An LDA model with K = 3 topics was fitted to a toy corpus with a vocabulary of six words. Topic-word probabilities phi_k = P(word | topic k): Topic 1: bank 0.26, dose 0.08, flu 0.12, goal 0.07, loan 0.39, match 0.08; Topic 2: bank 0.08, dose 0.07, flu 0.12, goal 0.38, loan 0.07, match 0.28; Topic 3: bank 0.14, dose 0.32, flu 0.24, goal 0.05, loan 0.14, match 0.11. Topic mixtures theta_d of three documents (one entry is hidden): D1: 0.69, 0.09, 0.22; D2: 0.07, 0.59, 0.34; D3: 0.36, 0.16, ?. (a) Compute the hidden entry of theta and the dominant topic (number) of D1, D2 and D3. (b) Using the generative story of LDA, compute the probability that a word drawn from D1 is \"match\". Show your working. (c) In the same way compute the probability that a word drawn from D2 is \"dose\". If D2 contains 200 words, how many occurrences of \"dose\" do you expect? (d) LDA and NMF are two popular topic models. Give two differences between them (think of: the values they typically take as input, the meaning of the document-topic values, reproducibility). (e) A news corpus contains articles from about 10 distinct sections. What do you expect to see in the topics for K = 2, and what for K = 100? Answer in 2-3 sentences. (f) Two runs of LDA on the same data that differ only in the random seed give different topics. Why? Every topic is headed by the words \"the, of, to, and\". Which preprocessing step was forgotten, and why does it matter? (1-2 sentences each.)",
+    "reference": {
+      "a": "Hidden entry: theta(D3, Topic 3) = 1 - 0.36 - 0.16 = 0.48. Dominant topics: D1 Topic 1 (0.69), D2 Topic 2 (0.59), D3 Topic 3 (0.48).",
+      "b": "P(match | D1) = sum_k theta(D1,k) phi_k(match) = 0.69 x 0.08 + 0.09 x 0.28 + 0.22 x 0.11 = 0.0552 + 0.0252 + 0.0242 = 0.1046.",
+      "c": "P(dose | D2) = 0.07 x 0.08 + 0.59 x 0.07 + 0.34 x 0.32 = 0.0056 + 0.0413 + 0.1088 = 0.1557. Expected occurrences in 200 words = 200 x 0.1557 = 31.1, about 31.",
+      "d": "Input: LDA works on raw word counts (bag of words), NMF takes any non-negative matrix, usually TF-IDF. Document-topic values: in LDA they are probabilities of a topic mixture (each row sums to 1); in NMF they are non-negative weights (W in V = W H) that are not probabilities. Reproducibility: LDA is stochastic, different random seeds give different topics; NMF with a deterministic initialisation (e.g. nndsvd) gives the same result every run. Any two of these.",
+      "e": "K = 2 is far fewer than the 10 sections: several sections are merged into each topic, so the topics are broad and mixed. K = 100 is far more: sections are split into many small, redundant or near-duplicate topics that are hard to interpret.",
+      "f": "(i) LDA inference is stochastic: it starts from a random initialisation (random topic assignments / parameters) and the objective has many local optima, so different seeds converge to different topics. (ii) Stop-word removal was forgotten. Very frequent function words occur in every document, so they get high probability in every topic, carry no topical meaning and hide the informative words that distinguish the topics."
+    }
+  },
+  "lda_B": {
+    "exam": "topic",
+    "lecture": "Text Mining (topic modeling)",
+    "max_points": 10,
+    "points": {
+      "a": 1,
+      "b": 2,
+      "c": 2,
+      "d": 2,
+      "e": 1,
+      "f": 2
+    },
+    "text": "Topic modeling. An LDA model with K = 3 topics was fitted to a toy corpus with a vocabulary of six words. Topic-word probabilities phi_k = P(word | topic k): Topic 1: chorus 0.09, garlic 0.33, guitar 0.13, orbit 0.07, oven 0.31, rocket 0.07; Topic 2: chorus 0.14, garlic 0.10, guitar 0.06, orbit 0.39, oven 0.07, rocket 0.24; Topic 3: chorus 0.38, garlic 0.03, guitar 0.31, orbit 0.04, oven 0.12, rocket 0.12. Topic mixtures theta_d of three documents (one entry is hidden): D1: 0.21, 0.68, 0.11; D2: 0.14, 0.24, 0.62; D3: ?, 0.21, 0.37. (a) Compute the hidden entry of theta and the dominant topic (number) of D1, D2 and D3. (b) Using the generative story of LDA, compute the probability that a word drawn from D1 is \"guitar\". Show your working. (c) In the same way compute the probability that a word drawn from D2 is \"oven\". If D2 contains 400 words, how many occurrences of \"oven\" do you expect? (d) Give two differences between LDA and NMF (for instance: reproducibility across runs, the values typically used as input, the meaning of the document-topic values). (e) A collection of product reviews covers about 8 distinct product categories. What do you expect to see in the topics for K = 2, and what for K = 80? Answer in 2-3 sentences. (f) Fitting LDA with random_state=0 and with random_state=1 on the same data gives clearly different topics. Why? Every topic is headed by the words \"the, and, of, in\". Which preprocessing step was forgotten, and why does it matter? (1-2 sentences each.)",
+    "reference": {
+      "a": "Hidden entry: theta(D3, Topic 1) = 1 - 0.21 - 0.37 = 0.42. Dominant topics: D1 Topic 2 (0.68), D2 Topic 3 (0.62), D3 Topic 1 (0.42).",
+      "b": "P(guitar | D1) = 0.21 x 0.13 + 0.68 x 0.06 + 0.11 x 0.31 = 0.0273 + 0.0408 + 0.0341 = 0.1022.",
+      "c": "P(oven | D2) = 0.14 x 0.31 + 0.24 x 0.07 + 0.62 x 0.12 = 0.0434 + 0.0168 + 0.0744 = 0.1346. Expected occurrences in 400 words = 400 x 0.1346 = 53.8, about 54.",
+      "d": "Input: LDA works on raw word counts (bag of words), NMF takes any non-negative matrix, usually TF-IDF. Document-topic values: in LDA they are probabilities of a topic mixture (each row sums to 1); in NMF they are non-negative weights (W in V = W H) that are not probabilities. Reproducibility: LDA is stochastic, different random seeds give different topics; NMF with a deterministic initialisation (e.g. nndsvd) gives the same result every run. Any two of these.",
+      "e": "K = 2 is far fewer than the 8 categories: several categories are merged into each topic, giving two broad, mixed topics. K = 80 is far more: categories are split into many small, redundant or near-duplicate topics that are hard to interpret.",
+      "f": "(i) LDA inference is stochastic: it starts from a random initialisation (random topic assignments / parameters) and the objective has many local optima, so different seeds converge to different topics. (ii) Stop-word removal was forgotten. Very frequent function words occur in every document, so they get high probability in every topic, carry no topical meaning and hide the informative words that distinguish the topics."
+    }
+  },
+  "lda_C": {
+    "exam": "topic",
+    "lecture": "Text Mining (topic modeling)",
+    "max_points": 10,
+    "points": {
+      "a": 1,
+      "b": 2,
+      "c": 2,
+      "d": 2,
+      "e": 1,
+      "f": 2
+    },
+    "text": "Topic modeling. An LDA model with K = 3 topics was fitted to a toy corpus with a vocabulary of six words. Topic-word probabilities phi_k = P(word | topic k): Topic 1: chip 0.09, cloud 0.14, rain 0.05, senate 0.28, storm 0.13, vote 0.31; Topic 2: chip 0.09, cloud 0.09, rain 0.37, senate 0.08, storm 0.26, vote 0.11; Topic 3: chip 0.34, cloud 0.28, rain 0.04, senate 0.12, storm 0.09, vote 0.13. Topic mixtures theta_d of three documents (one entry is hidden): D1: 0.11, 0.21, 0.68; D2: 0.72, 0.12, 0.16; D3: 0.18, ?, 0.36. (a) Compute the hidden entry of theta and the dominant topic (number) of D1, D2 and D3. (b) Using the generative story of LDA, compute the probability that a word drawn from D1 is \"vote\". Show your working. (c) In the same way compute the probability that a word drawn from D2 is \"storm\". If D2 contains 200 words, how many occurrences of \"storm\" do you expect? (d) A student claims: \"LDA and NMF are the same method.\" Give two differences that show why this is wrong (hint: input values, document-topic values, determinism). (e) A set of 5,000 support tickets covers roughly 12 distinct problem types. Describe the topics you expect for K = 3 and for K = 150. Answer in 2-3 sentences. (f) You fit LDA twice on the same documents with identical settings except the random seed, and the topics differ. Why? Every topic is headed by the words \"to, the, a, is\". Which preprocessing step was forgotten, and why does it matter? (1-2 sentences each.)",
+    "reference": {
+      "a": "Hidden entry: theta(D3, Topic 2) = 1 - 0.18 - 0.36 = 0.46. Dominant topics: D1 Topic 3 (0.68), D2 Topic 1 (0.72), D3 Topic 2 (0.46).",
+      "b": "P(vote | D1) = 0.11 x 0.31 + 0.21 x 0.11 + 0.68 x 0.13 = 0.0341 + 0.0231 + 0.0884 = 0.1456.",
+      "c": "P(storm | D2) = 0.72 x 0.13 + 0.12 x 0.26 + 0.16 x 0.09 = 0.0936 + 0.0312 + 0.0144 = 0.1392. Expected occurrences in 200 words = 200 x 0.1392 = 27.8, about 28.",
+      "d": "Input: LDA works on raw word counts (bag of words), NMF takes any non-negative matrix, usually TF-IDF. Document-topic values: in LDA they are probabilities of a topic mixture (each row sums to 1); in NMF they are non-negative weights (W in V = W H) that are not probabilities. Reproducibility: LDA is stochastic, different random seeds give different topics; NMF with a deterministic initialisation (e.g. nndsvd) gives the same result every run. Any two of these.",
+      "e": "K = 3 is far fewer than the 12 problem types: several types are merged into each topic, giving a few broad, mixed topics. K = 150 is far more: the problem types are split into many small, redundant or near-duplicate topics that are hard to interpret.",
+      "f": "(i) LDA inference is stochastic: it starts from a random initialisation (random topic assignments / parameters) and the objective has many local optima, so different seeds converge to different topics. (ii) Stop-word removal was forgotten. Very frequent function words occur in every document, so they get high probability in every topic, carry no topical meaning and hide the informative words that distinguish the topics."
+    }
+  },
+  "lda_E": {
+    "exam": "topic",
+    "lecture": "Text Mining (topic modeling)",
+    "max_points": 10,
+    "points": {
+      "a": 1,
+      "b": 2,
+      "c": 2,
+      "d": 2,
+      "e": 1,
+      "f": 2
+    },
+    "text": "Topic modeling. An LDA model with K = 3 topics was fitted to a toy corpus with a vocabulary of six words. Topic-word probabilities phi_k = P(word | topic k): Topic 1: code 0.36, flower 0.05, garden 0.06, server 0.32, ticket 0.09, train 0.12; Topic 2: code 0.04, flower 0.38, garden 0.31, server 0.06, ticket 0.13, train 0.08; Topic 3: code 0.08, flower 0.05, garden 0.07, server 0.12, ticket 0.33, train 0.35. Topic mixtures theta_d of three documents (one entry is hidden): D1: 0.55, 0.25, 0.20; D2: 0.15, 0.20, 0.65; D3: 0.28, ?, 0.32. (a) Compute the hidden entry of theta and the dominant topic (number) of D1, D2 and D3. (b) Using the generative story of LDA, compute the probability that a word drawn from D1 is \"garden\". Show your working. (c) In the same way compute the probability that a word drawn from D2 is \"ticket\". If D2 contains 400 words, how many occurrences of \"ticket\" do you expect? (d) Compare LDA with NMF: name two differences (consider: the input values they usually receive, what the document-topic numbers mean, whether repeated runs agree). (e) A collection of customer reviews contains about 8 distinct subjects. What typically happens to the topics when K = 3, and when K = 50? Answer in 2-3 sentences. (f) Two LDA runs with different random seeds produce noticeably different topics. Explain why this can happen. The top words of most topics include \"and, to, is, in\". Which preprocessing step was probably omitted, and why is it useful? (1-2 sentences each.)",
+    "reference": {
+      "a": "Hidden entry: theta(D3, Topic 2) = 1 - 0.28 - 0.32 = 0.40. Dominant topics: D1 Topic 1 (0.55), D2 Topic 3 (0.65), D3 Topic 2 (0.40).",
+      "b": "P(garden | D1) = 0.55 x 0.06 + 0.25 x 0.31 + 0.20 x 0.07 = 0.0330 + 0.0775 + 0.0140 = 0.1245.",
+      "c": "P(ticket | D2) = 0.15 x 0.09 + 0.20 x 0.13 + 0.65 x 0.33 = 0.0135 + 0.0260 + 0.2145 = 0.2540. Expected occurrences in 400 words = 400 x 0.254 = 101.6, about 102.",
+      "d": "Input: LDA works on raw word counts (bag of words), NMF takes any non-negative matrix, usually TF-IDF. Document-topic values: in LDA they are probabilities of a topic mixture (each row sums to 1); in NMF they are non-negative weights (W in V = W H) that are not probabilities. Reproducibility: LDA is stochastic, different random seeds give different topics; NMF with a deterministic initialisation (e.g. nndsvd) gives the same result every run. Any two of these.",
+      "e": "K = 3 is fewer than the 8 subjects: several subjects are merged into each topic, giving broad, mixed topics. K = 50 is far more: subjects are split into many small, redundant or near-duplicate topics that are hard to interpret.",
+      "f": "(i) LDA inference is stochastic: it starts from a random initialisation (random topic assignments / parameters) and the objective has many local optima, so different seeds converge to different topics. (ii) Stop-word removal was forgotten. Very frequent function words occur in every document, so they get high probability in every topic, carry no topical meaning and hide the informative words that distinguish the topics."
+    }
+  },
+  "textclass": {
+    "exam": "textclass",
+    "lecture": "Text Mining (text classification)",
+    "max_points": 20,
+    "points": {
+      "a": 3,
+      "b": 3,
+      "c": 4,
+      "d": 3,
+      "e": 3,
+      "f": 4
+    },
+    "text": "Text classification. A logistic-regression classifier separates sports (class 1) from politics (class 0). For a new news article, the TF-IDF values x of four words, their learned weights w and the bias b are: coach x = 0.6, w = +0.6; match x = 0.4, w = +1.4; vote x = 0.3, w = -2.3; minister x = 0.5, w = -2.4; bias b = -0.6. (a) Compute the score z, the probability P(sports | article) and the predicted class (decision threshold 0.5). Show your working. A three-class classifier for news articles was evaluated on 1,000 test documents. Confusion matrix (rows = true class, columns = predicted Sports / Economy / Science, then row total): Sports 56, 14, 10 (total 80); Economy 14, 845, 11 (total 870); Science 5, 24, 21 (total 50). (b) Compute the accuracy of the classifier and the accuracy of a baseline that always predicts the most frequent class. (c) Compute precision, recall and F1 of the class Science. Show your working. (d) The F1 scores of the other two classes are 0.96 (Economy) and 0.72 (Sports). Compute the macro-F1 and explain in one sentence why it is much lower than the accuracy. (e) A corpus of 1,500 labelled tickets is split into a stratified training set (80%) and test set (20%). A logistic regression is tuned on the training set with GridSearchCV (10-fold cross-validation) over C in {1, 10} and ngram_range in {(1,1), (1,2), (1,3)}, all combinations. How many documents are i. in the test set and ii. used to fit the model in each cross-validation round? iii. How many model fits does the grid search perform in total (not counting a final refit)? (f) i. Many documents in the data set are near-identical copies of each other, and a random train/test split puts copies on both sides. Name the problem and say how to avoid it. ii. A model scores 0.995 accuracy on the training set but only 0.79 on the test set. Name the problem and give one remedy.",
+    "reference": {
+      "a": "z = b + sum w x = -0.6 + 0.6*0.6 + 1.4*0.4 - 2.3*0.3 - 2.4*0.5 = -0.6 + 0.36 + 0.56 - 0.69 - 1.2 = -1.57. P(sports | article) = 1 / (1 + e^1.57) = 0.172. Since 0.172 < 0.5, the predicted class is politics.",
+      "b": "Accuracy = (56 + 845 + 21) / 1000 = 922/1000 = 0.922. The most frequent class is Economy (870 documents), so the baseline accuracy = 870/1000 = 0.87.",
+      "c": "For Science: TP = 21, FP = 10 + 11 = 21, FN = 5 + 24 = 29. Precision = 21 / (21 + 21) = 21/42 = 0.5. Recall = 21 / 50 = 0.42. F1 = 2 * 0.5 * 0.42 / (0.5 + 0.42) = 0.42/0.92 = 0.457.",
+      "d": "Macro-F1 = (0.96 + 0.72 + 0.457) / 3 = 2.137/3 = 0.712. It is much lower than the accuracy (0.922) because macro-F1 weighs every class equally, while accuracy is dominated by the large Economy class; the small classes (Science, Sports) have low F1 and pull the average down (class imbalance).",
+      "e": "i. Test set = 20% of 1500 = 300 documents (training set 1200). ii. In each 10-fold round the model is fit on 9 of the 10 folds of the training set: 1200 * 0.9 = 1080 documents. iii. Combinations = 2 values of C * 3 n-gram ranges = 6; each is fit 10 times: 6 * 10 = 60 model fits.",
+      "f": "i. Data leakage (duplicate leakage): copies of the same document in train and test make the test score too optimistic. Avoid it by removing near-duplicates before splitting, or by a group split that keeps all copies on the same side. ii. Overfitting: the model memorises the training set. Remedy: stronger regularization (smaller C), fewer or simpler features, more training data, or a simpler model."
+    }
+  }
+}

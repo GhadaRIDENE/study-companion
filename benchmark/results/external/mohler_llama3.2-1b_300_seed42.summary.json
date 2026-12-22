@@ -1,0 +1,16 @@
+{
+  "dataset": "Mohler (nkazi/MohlerASAG, cleaned open-ended)",
+  "llm": "llama3.2:1b",
+  "answers": 300,
+  "seed": 42,
+  "graded": 300,
+  "failed": 0,
+  "spearman": 0.181,
+  "pearson": 0.23,
+  "qwk": 0.03,
+  "mae": 3.173,
+  "mae_constant_baseline": 0.94,
+  "mean_human": 4.15,
+  "mean_grader": 0.98,
+  "median_seconds": 14.5
+}

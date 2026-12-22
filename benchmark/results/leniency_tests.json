@@ -1,0 +1,228 @@
+{
+  "test1_criteria": {
+    "mean": {
+      "mohler": {
+        "spearman": 0.622,
+        "qwk": 0.544,
+        "mae": 0.59,
+        "mean_judge": 4.64,
+        "mean_human": 4.16,
+        "within_1": 234,
+        "n": 299,
+        "weak_n": 40,
+        "weak_over": 1.52
+      },
+      "midterm1": {
+        "spearman": 0.887,
+        "qwk": 0.735,
+        "mae": 1.22,
+        "mean_judge": 7.91,
+        "mean_human": 7.35,
+        "within_1": 17,
+        "n": 30,
+        "weak_n": 10,
+        "weak_over": 2.17
+      },
+      "midterm2": {
+        "spearman": 0.284,
+        "qwk": 0.183,
+        "mae": 1.33,
+        "mean_judge": 4.43,
+        "mean_human": 3.43,
+        "within_1": 22,
+        "n": 44,
+        "weak_n": 11,
+        "weak_over": 2.68
+      }
+    },
+    "correctness": {
+      "mohler": {
+        "spearman": 0.59,
+        "qwk": 0.576,
+        "mae": 0.6,
+        "mean_judge": 4.59,
+        "mean_human": 4.16,
+        "within_1": 242,
+        "n": 299,
+        "weak_n": 40,
+        "weak_over": 1.3
+      },
+      "midterm1": {
+        "spearman": 0.886,
+        "qwk": 0.843,
+        "mae": 1.09,
+        "mean_judge": 7.42,
+        "mean_human": 7.35,
+        "within_1": 16,
+        "n": 30,
+        "weak_n": 10,
+        "weak_over": 1.46
+      },
+      "midterm2": {
+        "spearman": 0.265,
+        "qwk": 0.16,
+        "mae": 1.26,
+        "mean_judge": 4.28,
+        "mean_human": 3.43,
+        "within_1": 30,
+        "n": 44,
+        "weak_n": 11,
+        "weak_over": 2.5
+      }
+    },
+    "completeness": {
+      "mohler": {
+        "spearman": 0.62,
+        "qwk": 0.629,
+        "mae": 0.55,
+        "mean_judge": 4.48,
+        "mean_human": 4.16,
+        "within_1": 251,
+        "n": 299,
+        "weak_n": 40,
+        "weak_over": 1.02
+      },
+      "midterm1": {
+        "spearman": 0.89,
+        "qwk": 0.813,
+        "mae": 1.19,
+        "mean_judge": 7.24,
+        "mean_human": 7.35,
+        "within_1": 11,
+        "n": 30,
+        "weak_n": 10,
+        "weak_over": 1.32
+      },
+      "midterm2": {
+        "spearman": 0.274,
+        "qwk": 0.159,
+        "mae": 1.18,
+        "mean_judge": 4.07,
+        "mean_human": 3.43,
+        "within_1": 30,
+        "n": 44,
+        "weak_n": 11,
+        "weak_over": 2.18
+      }
+    },
+    "relevance": {
+      "mohler": {
+        "spearman": 0.345,
+        "qwk": 0.273,
+        "mae": 0.75,
+        "mean_judge": 4.86,
+        "mean_human": 4.16,
+        "within_1": 221,
+        "n": 299,
+        "weak_n": 40,
+        "weak_over": 2.24
+      },
+      "midterm1": {
+        "spearman": 0.71,
+        "qwk": 0.49,
+        "mae": 1.73,
+        "mean_judge": 9.08,
+        "mean_human": 7.35,
+        "within_1": 14,
+        "n": 30,
+        "weak_n": 10,
+        "weak_over": 3.73
+      },
+      "midterm2": {
+        "spearman": 0.062,
+        "qwk": 0.014,
+        "mae": 1.55,
+        "mean_judge": 4.93,
+        "mean_human": 3.43,
+        "within_1": 22,
+        "n": 44,
+        "weak_n": 11,
+        "weak_over": 3.36
+      }
+    }
+  },
+  "test2_calibration": {
+    "mohler_fit": {
+      "a": 0.018,
+      "b": 0.893
+    },
+    "midterm1": {
+      "original": {
+        "spearman": 0.887,
+        "qwk": 0.735,
+        "mae": 1.22,
+        "mean_judge": 7.91,
+        "mean_human": 7.35,
+        "within_1": 17,
+        "n": 30,
+        "weak_n": 10,
+        "weak_over": 2.17
+      },
+      "mohler_fit": {
+        "spearman": 0.887,
+        "qwk": 0.738,
+        "mae": 1.35,
+        "mean_judge": 7.1,
+        "mean_human": 7.35,
+        "within_1": 7,
+        "n": 30,
+        "weak_n": 10,
+        "weak_over": 1.52
+      },
+      "leave_one_out": {
+        "spearman": 0.875,
+        "qwk": 0.849,
+        "mae": 1.05,
+        "mean_judge": 7.34,
+        "mean_human": 7.35,
+        "within_1": 16,
+        "n": 30,
+        "weak_n": 10,
+        "weak_over": 1.01
+      },
+      "fit_on_all_papers": {
+        "a": -3.774,
+        "b": 1.406
+      }
+    },
+    "midterm2": {
+      "original": {
+        "spearman": 0.284,
+        "qwk": 0.183,
+        "mae": 1.33,
+        "mean_judge": 4.43,
+        "mean_human": 3.43,
+        "within_1": 22,
+        "n": 44,
+        "weak_n": 11,
+        "weak_over": 2.68
+      },
+      "mohler_fit": {
+        "spearman": 0.284,
+        "qwk": 0.019,
+        "mae": 1.17,
+        "mean_judge": 3.97,
+        "mean_human": 3.43,
+        "within_1": 23,
+        "n": 44,
+        "weak_n": 11,
+        "weak_over": 2.24
+      },
+      "leave_one_out": {
+        "spearman": -0.011,
+        "qwk": 0.138,
+        "mae": 1.18,
+        "mean_judge": 3.38,
+        "mean_human": 3.43,
+        "within_1": 19,
+        "n": 44,
+        "weak_n": 11,
+        "weak_over": 1.8
+      },
+      "fit_on_all_papers": {
+        "a": 0.692,
+        "b": 0.619
+      }
+    }
+  }
+}

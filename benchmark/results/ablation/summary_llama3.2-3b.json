@@ -1,0 +1,184 @@
+{
+  "llm": "llama3.2:3b",
+  "judge": "llama3.2:3b",
+  "collection": "eval__minilm",
+  "questions": 238,
+  "results": {
+    "all": {
+      "n": 238,
+      "score": {
+        "rag": 88.9,
+        "none": 97.1,
+        "difference": -8.2,
+        "ci95": [
+          -12.3,
+          -4.3
+        ],
+        "rag_wins": 24,
+        "none_wins": 47
+      },
+      "score_check": {
+        "rag": 83.1,
+        "none": 90.7,
+        "difference": -7.6,
+        "ci95": [
+          -11.7,
+          -3.9
+        ],
+        "rag_wins": 36,
+        "none_wins": 53
+      },
+      "key_points": {
+        "rag": 55.4,
+        "none": 31.1,
+        "difference": 24.3,
+        "ci95": [
+          19.1,
+          29.6
+        ],
+        "rag_wins": 144,
+        "none_wins": 34
+      },
+      "refusal_rate": {
+        "rag": 9.2,
+        "none": 0.4
+      },
+      "mean_words": {
+        "rag": 95,
+        "none": 106
+      }
+    },
+    "single_source": {
+      "n": 208,
+      "score": {
+        "rag": 90.0,
+        "none": 97.0,
+        "difference": -7.0,
+        "ci95": [
+          -11.3,
+          -3.0
+        ],
+        "rag_wins": 20,
+        "none_wins": 35
+      },
+      "score_check": {
+        "rag": 84.9,
+        "none": 91.8,
+        "difference": -6.9,
+        "ci95": [
+          -11.2,
+          -2.7
+        ],
+        "rag_wins": 31,
+        "none_wins": 42
+      },
+      "key_points": {
+        "rag": 58.3,
+        "none": 31.6,
+        "difference": 26.8,
+        "ci95": [
+          21.2,
+          32.3
+        ],
+        "rag_wins": 130,
+        "none_wins": 25
+      },
+      "refusal_rate": {
+        "rag": 8.7,
+        "none": 0.5
+      },
+      "mean_words": {
+        "rag": 94,
+        "none": 102
+      }
+    },
+    "multi_hop": {
+      "n": 30,
+      "score": {
+        "rag": 81.4,
+        "none": 97.4,
+        "difference": -16.0,
+        "ci95": [
+          -29.0,
+          -5.0
+        ],
+        "rag_wins": 4,
+        "none_wins": 12
+      },
+      "score_check": {
+        "rag": 70.4,
+        "none": 82.9,
+        "difference": -12.6,
+        "ci95": [
+          -24.8,
+          -2.7
+        ],
+        "rag_wins": 5,
+        "none_wins": 11
+      },
+      "key_points": {
+        "rag": 35.0,
+        "none": 27.7,
+        "difference": 7.3,
+        "ci95": [
+          -3.7,
+          18.2
+        ],
+        "rag_wins": 14,
+        "none_wins": 9
+      },
+      "refusal_rate": {
+        "rag": 13.3,
+        "none": 0.0
+      },
+      "mean_words": {
+        "rag": 99,
+        "none": 134
+      }
+    },
+    "both_answered": {
+      "n": 215,
+      "score": {
+        "rag": 98.0,
+        "none": 97.4,
+        "difference": 0.6,
+        "ci95": [
+          -0.7,
+          2.2
+        ],
+        "rag_wins": 23,
+        "none_wins": 25
+      },
+      "score_check": {
+        "rag": 91.6,
+        "none": 90.9,
+        "difference": 0.7,
+        "ci95": [
+          -1.1,
+          2.7
+        ],
+        "rag_wins": 35,
+        "none_wins": 31
+      },
+      "key_points": {
+        "rag": 61.0,
+        "none": 31.1,
+        "difference": 29.9,
+        "ci95": [
+          25.0,
+          34.7
+        ],
+        "rag_wins": 143,
+        "none_wins": 21
+      },
+      "refusal_rate": {
+        "rag": 0.0,
+        "none": 0.0
+      },
+      "mean_words": {
+        "rag": 98,
+        "none": 105
+      }
+    }
+  }
+}

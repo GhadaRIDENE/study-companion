@@ -1,0 +1,23 @@
+{
+  "mohler": {
+    "n": 299,
+    "length_vs_human": 0.037,
+    "original": {
+      "length_vs_judge": 0.172,
+      "length_vs_error": 0.032,
+      "spearman": 0.622,
+      "mae": 0.592,
+      "qwk": 0.544,
+      "mean_judge": 4.64
+    },
+    "length_note": {
+      "length_vs_judge": 0.146,
+      "length_vs_error": 0.049,
+      "spearman": 0.603,
+      "mae": 0.613,
+      "qwk": 0.525,
+      "mean_judge": 4.69
+    },
+    "mean_human": 4.16
+  }
+}

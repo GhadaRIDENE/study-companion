@@ -1,0 +1,366 @@
+{
+  "config": {
+    "embedding_model": "intfloat/e5-small-v2",
+    "llm": "llama3.2:1b",
+    "collection": "eval__e5-small",
+    "collection_chunks": 318,
+    "max_retrieval_distance": 0.145,
+    "tutor_k": 4,
+    "k_max": 10,
+    "questions": 286
+  },
+  "retrieval": {
+    "single_source": {
+      "n": 208,
+      "recall@1": 0.7115,
+      "recall@3": 0.8894,
+      "recall@5": 0.9423,
+      "recall@10": 0.9808,
+      "mrr": 0.8115
+    },
+    "multi_hop": {
+      "n": 30,
+      "source_coverage@1": 0.3222,
+      "source_coverage@3": 0.5889,
+      "source_coverage@5": 0.7111,
+      "source_coverage@10": 0.7944
+    },
+    "by_lecture": {
+      "Lecture 1.pdf": {
+        "n": 15,
+        "recall@1": 0.6,
+        "recall@3": 0.7333,
+        "recall@5": 0.9333,
+        "recall@10": 1.0,
+        "mrr": 0.7217
+      },
+      "Lecture 2.pdf": {
+        "n": 30,
+        "recall@1": 0.7667,
+        "recall@3": 0.9,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.8494
+      },
+      "Lecture 3.pdf": {
+        "n": 24,
+        "recall@1": 0.7917,
+        "recall@3": 0.875,
+        "recall@5": 0.875,
+        "recall@10": 0.9583,
+        "mrr": 0.838
+      },
+      "Lecture 4.pdf": {
+        "n": 24,
+        "recall@1": 0.625,
+        "recall@3": 0.9167,
+        "recall@5": 0.9167,
+        "recall@10": 1.0,
+        "mrr": 0.7778
+      },
+      "Lecture 5.pdf": {
+        "n": 29,
+        "recall@1": 0.7241,
+        "recall@3": 0.8966,
+        "recall@5": 0.931,
+        "recall@10": 0.9655,
+        "mrr": 0.8172
+      },
+      "Lecture 6.pdf": {
+        "n": 30,
+        "recall@1": 0.9,
+        "recall@3": 0.9667,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.9417
+      },
+      "Lecture 7.pdf": {
+        "n": 22,
+        "recall@1": 0.5455,
+        "recall@3": 0.7727,
+        "recall@5": 0.9091,
+        "recall@10": 1.0,
+        "mrr": 0.7008
+      },
+      "text_mining_lecture_1.pdf": {
+        "n": 6,
+        "recall@1": 0.5,
+        "recall@3": 0.8333,
+        "recall@5": 0.8333,
+        "recall@10": 0.8333,
+        "mrr": 0.6667
+      },
+      "text_mining_lecture_3.pdf": {
+        "n": 9,
+        "recall@1": 0.7778,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.8704
+      },
+      "text_mining_lecture_4.pdf": {
+        "n": 9,
+        "recall@1": 0.8889,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.9444
+      },
+      "text_mining_lecture_5.pdf": {
+        "n": 10,
+        "recall@1": 0.4,
+        "recall@3": 0.9,
+        "recall@5": 0.9,
+        "recall@10": 0.9,
+        "mrr": 0.6
+      }
+    },
+    "by_type": {
+      "calculation": {
+        "n": 33,
+        "recall@1": 0.6667,
+        "recall@3": 0.7879,
+        "recall@5": 0.8485,
+        "recall@10": 0.9394,
+        "mrr": 0.7495
+      },
+      "comparison": {
+        "n": 32,
+        "recall@1": 0.75,
+        "recall@3": 0.9375,
+        "recall@5": 0.9688,
+        "recall@10": 1.0,
+        "mrr": 0.8552
+      },
+      "definition": {
+        "n": 39,
+        "recall@1": 0.6154,
+        "recall@3": 0.8205,
+        "recall@5": 0.9231,
+        "recall@10": 0.9744,
+        "mrr": 0.7366
+      },
+      "explanation": {
+        "n": 93,
+        "recall@1": 0.7527,
+        "recall@3": 0.9247,
+        "recall@5": 0.9677,
+        "recall@10": 0.9892,
+        "mrr": 0.8454
+      },
+      "procedure": {
+        "n": 11,
+        "recall@1": 0.7273,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.8485
+      }
+    },
+    "by_difficulty": {
+      "easy": {
+        "n": 74,
+        "recall@1": 0.6351,
+        "recall@3": 0.8378,
+        "recall@5": 0.9054,
+        "recall@10": 0.9595,
+        "mrr": 0.7492
+      },
+      "hard": {
+        "n": 7,
+        "recall@1": 0.7143,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.8571
+      },
+      "medium": {
+        "n": 127,
+        "recall@1": 0.7559,
+        "recall@3": 0.9134,
+        "recall@5": 0.9606,
+        "recall@10": 0.9921,
+        "mrr": 0.8452
+      }
+    },
+    "tutor_gate": {
+      "threshold": 0.145,
+      "k": 4,
+      "in_scope_passed": 0.8529,
+      "in_scope_gold_in_context": 0.7773,
+      "out_of_scope_blocked": 0.88,
+      "near_miss_blocked": 0.7826
+    },
+    "mean_top1_distance": {
+      "in_scope": 0.1252,
+      "out_of_scope": 0.1683,
+      "near_miss": 0.1542
+    },
+    "threshold_sweep": [
+      {
+        "threshold": 0.2,
+        "in_scope_accepted": 1.0,
+        "out_of_scope_rejected": 0.08,
+        "near_miss_rejected": 0.0
+      },
+      {
+        "threshold": 0.225,
+        "in_scope_accepted": 1.0,
+        "out_of_scope_rejected": 0.04,
+        "near_miss_rejected": 0.0
+      },
+      {
+        "threshold": 0.25,
+        "in_scope_accepted": 1.0,
+        "out_of_scope_rejected": 0.0,
+        "near_miss_rejected": 0.0
+      },
+      {
+        "threshold": 0.275,
+        "in_scope_accepted": 1.0,
+        "out_of_scope_rejected": 0.0,
+        "near_miss_rejected": 0.0
+      },
+      {
+        "threshold": 0.3,
+        "in_scope_accepted": 1.0,
+        "out_of_scope_rejected": 0.0,
+        "near_miss_rejected": 0.0
+      },
+      {
+        "threshold": 0.325,
+        "in_scope_accepted": 1.0,
+        "out_of_scope_rejected": 0.0,
+        "near_miss_rejected": 0.0
+      },
+      {
+        "threshold": 0.35,
+        "in_scope_accepted": 1.0,
+        "out_of_scope_rejected": 0.0,
+        "near_miss_rejected": 0.0
+      },
+      {
+        "threshold": 0.375,
+        "in_scope_accepted": 1.0,
+        "out_of_scope_rejected": 0.0,
+        "near_miss_rejected": 0.0
+      },
+      {
+        "threshold": 0.4,
+        "in_scope_accepted": 1.0,
+        "out_of_scope_rejected": 0.0,
+        "near_miss_rejected": 0.0
+      },
+      {
+        "threshold": 0.425,
+        "in_scope_accepted": 1.0,
+        "out_of_scope_rejected": 0.0,
+        "near_miss_rejected": 0.0
+      },
+      {
+        "threshold": 0.45,
+        "in_scope_accepted": 1.0,
+        "out_of_scope_rejected": 0.0,
+        "near_miss_rejected": 0.0
+      },
+      {
+        "threshold": 0.475,
+        "in_scope_accepted": 1.0,
+        "out_of_scope_rejected": 0.0,
+        "near_miss_rejected": 0.0
+      },
+      {
+        "threshold": 0.5,
+        "in_scope_accepted": 1.0,
+        "out_of_scope_rejected": 0.0,
+        "near_miss_rejected": 0.0
+      },
+      {
+        "threshold": 0.525,
+        "in_scope_accepted": 1.0,
+        "out_of_scope_rejected": 0.0,
+        "near_miss_rejected": 0.0
+      },
+      {
+        "threshold": 0.55,
+        "in_scope_accepted": 1.0,
+        "out_of_scope_rejected": 0.0,
+        "near_miss_rejected": 0.0
+      },
+      {
+        "threshold": 0.575,
+        "in_scope_accepted": 1.0,
+        "out_of_scope_rejected": 0.0,
+        "near_miss_rejected": 0.0
+      },
+      {
+        "threshold": 0.6,
+        "in_scope_accepted": 1.0,
+        "out_of_scope_rejected": 0.0,
+        "near_miss_rejected": 0.0
+      },
+      {
+        "threshold": 0.625,
+        "in_scope_accepted": 1.0,
+        "out_of_scope_rejected": 0.0,
+        "near_miss_rejected": 0.0
+      },
+      {
+        "threshold": 0.65,
+        "in_scope_accepted": 1.0,
+        "out_of_scope_rejected": 0.0,
+        "near_miss_rejected": 0.0
+      },
+      {
+        "threshold": 0.675,
+        "in_scope_accepted": 1.0,
+        "out_of_scope_rejected": 0.0,
+        "near_miss_rejected": 0.0
+      },
+      {
+        "threshold": 0.7,
+        "in_scope_accepted": 1.0,
+        "out_of_scope_rejected": 0.0,
+        "near_miss_rejected": 0.0
+      },
+      {
+        "threshold": 0.725,
+        "in_scope_accepted": 1.0,
+        "out_of_scope_rejected": 0.0,
+        "near_miss_rejected": 0.0
+      },
+      {
+        "threshold": 0.75,
+        "in_scope_accepted": 1.0,
+        "out_of_scope_rejected": 0.0,
+        "near_miss_rejected": 0.0
+      },
+      {
+        "threshold": 0.775,
+        "in_scope_accepted": 1.0,
+        "out_of_scope_rejected": 0.0,
+        "near_miss_rejected": 0.0
+      },
+      {
+        "threshold": 0.8,
+        "in_scope_accepted": 1.0,
+        "out_of_scope_rejected": 0.0,
+        "near_miss_rejected": 0.0
+      }
+    ],
+    "wrong_top1_source_files": {
+      "Lecture 2.pdf": 10,
+      "Lecture 7.pdf": 10,
+      "Lecture 4.pdf": 9,
+      "Lecture 6.pdf": 8,
+      "text_mining_lecture_3.pdf": 7,
+      "Lecture 3.pdf": 6,
+      "text_mining_lecture_5.pdf": 6,
+      "Lecture 5.pdf": 5,
+      "Lecture 1.pdf": 3,
+      "text_mining_lecture_4.pdf": 3,
+      "text_mining_lecture_1.pdf": 2
+    }
+  },
+  "answers": null
+}

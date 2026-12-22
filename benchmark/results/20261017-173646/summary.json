@@ -1,0 +1,174 @@
+{
+  "config": {
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "llm": "llama3.2:1b",
+    "collection": "course_materials",
+    "collection_chunks": 324,
+    "max_retrieval_distance": 0.65,
+    "tutor_k": 4,
+    "k_max": 10,
+    "questions": 5
+  },
+  "retrieval": {
+    "single_source": {
+      "n": 5,
+      "recall@1": 0.4,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.6667
+    },
+    "multi_hop": {
+      "n": 0,
+      "source_coverage@1": null,
+      "source_coverage@3": null,
+      "source_coverage@5": null,
+      "source_coverage@10": null
+    },
+    "by_lecture": {
+      "Lecture 1.pdf": {
+        "n": 5,
+        "recall@1": 0.4,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.6667
+      }
+    },
+    "by_type": {
+      "comparison": {
+        "n": 1,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.5
+      },
+      "definition": {
+        "n": 2,
+        "recall@1": 0.5,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.6667
+      },
+      "explanation": {
+        "n": 1,
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 1.0
+      },
+      "procedure": {
+        "n": 1,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.5
+      }
+    },
+    "by_difficulty": {
+      "easy": {
+        "n": 4,
+        "recall@1": 0.5,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.7083
+      },
+      "medium": {
+        "n": 1,
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.5
+      }
+    },
+    "tutor_gate": {
+      "threshold": 0.65,
+      "k": 4,
+      "in_scope_passed": 1.0,
+      "in_scope_gold_in_context": 1.0,
+      "out_of_scope_blocked": null,
+      "near_miss_blocked": null
+    },
+    "mean_top1_distance": {
+      "in_scope": 0.3657,
+      "out_of_scope": null,
+      "near_miss": null
+    },
+    "threshold_sweep": [
+      {
+        "threshold": 0.4,
+        "in_scope_accepted": 0.8,
+        "out_of_scope_rejected": null,
+        "near_miss_rejected": null
+      },
+      {
+        "threshold": 0.45,
+        "in_scope_accepted": 1.0,
+        "out_of_scope_rejected": null,
+        "near_miss_rejected": null
+      },
+      {
+        "threshold": 0.5,
+        "in_scope_accepted": 1.0,
+        "out_of_scope_rejected": null,
+        "near_miss_rejected": null
+      },
+      {
+        "threshold": 0.55,
+        "in_scope_accepted": 1.0,
+        "out_of_scope_rejected": null,
+        "near_miss_rejected": null
+      },
+      {
+        "threshold": 0.6,
+        "in_scope_accepted": 1.0,
+        "out_of_scope_rejected": null,
+        "near_miss_rejected": null
+      },
+      {
+        "threshold": 0.65,
+        "in_scope_accepted": 1.0,
+        "out_of_scope_rejected": null,
+        "near_miss_rejected": null
+      },
+      {
+        "threshold": 0.7,
+        "in_scope_accepted": 1.0,
+        "out_of_scope_rejected": null,
+        "near_miss_rejected": null
+      },
+      {
+        "threshold": 0.75,
+        "in_scope_accepted": 1.0,
+        "out_of_scope_rejected": null,
+        "near_miss_rejected": null
+      },
+      {
+        "threshold": 0.8,
+        "in_scope_accepted": 1.0,
+        "out_of_scope_rejected": null,
+        "near_miss_rejected": null
+      }
+    ],
+    "wrong_top1_source_files": {
+      "D:\\S3\\LAB2\\study-companion\\study-companion\\data\\raw\\Lecture 1.pdf": 2,
+      "Chapitre 1_Introduction to data science.pdf": 1
+    }
+  },
+  "answers": {
+    "in_scope": {
+      "n": 5,
+      "refusal_rate": 0.0,
+      "uncited_rate": 0.4,
+      "refused_before_llm": 0.0,
+      "errors": 0,
+      "mean_seconds": 54.36
+    }
+  }
+}

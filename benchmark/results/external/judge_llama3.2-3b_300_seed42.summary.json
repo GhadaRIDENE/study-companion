@@ -1,0 +1,31 @@
+{
+  "dataset": "Mohler (nkazi/MohlerASAG, cleaned open-ended)",
+  "judge": "llama3.2:3b",
+  "temperature": 0.3,
+  "runs": 2,
+  "few_shot_ids": [
+    "E11.Q05.A19",
+    "E11.Q07.A11",
+    "E12.Q08.A05"
+  ],
+  "answers": 300,
+  "seed": 42,
+  "graded": 300,
+  "failed": 0,
+  "spearman": 0.475,
+  "pearson": 0.475,
+  "qwk": 0.445,
+  "mae": 0.721,
+  "mae_constant_baseline": 0.94,
+  "mean_human": 4.15,
+  "mean_judge": 4.6,
+  "mean_per_criterion": {
+    "correctness": 4.57,
+    "completeness": 4.57,
+    "relevance": 4.67
+  },
+  "stability_kappa": 0.83,
+  "stability_kappa_quadratic": 0.967,
+  "stability_exact_agreement": 0.943,
+  "median_seconds": 13.7
+}

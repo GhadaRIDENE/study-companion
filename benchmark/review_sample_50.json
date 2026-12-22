@@ -1,0 +1,269 @@
+{
+  "seed": 42,
+  "pool": 238,
+  "per_lecture": {
+    "Lecture 1.pdf": 4,
+    "Lecture 2.pdf": 7,
+    "Lecture 3.pdf": 6,
+    "Lecture 4.pdf": 5,
+    "Lecture 5.pdf": 8,
+    "Lecture 6.pdf": 8,
+    "Lecture 7.pdf": 5,
+    "text_mining_lecture_1.pdf": 1,
+    "text_mining_lecture_3.pdf": 2,
+    "text_mining_lecture_4.pdf": 2,
+    "text_mining_lecture_5.pdf": 2
+  },
+  "items": [
+    {
+      "id": "L1-01",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L1-04",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L1-09",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L2-04",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L2-09",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L2-15",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L2-18",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L2-22",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L2-24",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L3-01",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L3-02",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L3-03",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L3-14",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L3-19",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L4-01",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L4-07",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L4-08",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L4-17",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L4-20",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L5-09",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L5-13",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L5-15",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L5-19",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L5-26",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L5-27",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L5-29",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L6-01",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L6-07",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L6-10",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L6-11",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L6-18",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L6-22",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L6-25",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L6-28",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L7-03",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L7-04",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L7-11",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L7-12",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "L7-13",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "MH-02",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "MH-21",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "MH-24",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "MH-26",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "MH-30",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "TM1-03",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "TM3-05",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "TM4-01",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "TM4-08",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "TM5-02",
+      "verdict": null,
+      "comment": null
+    },
+    {
+      "id": "TM5-09",
+      "verdict": null,
+      "comment": null
+    }
+  ]
+}

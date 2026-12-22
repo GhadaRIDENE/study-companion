@@ -1,0 +1,30 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# generated data (keep raw course materials out of git if copyrighted)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+knowledge_base/index/*
+!knowledge_base/index/.gitkeep
+
+db/*.db
+student_model/logs/*
+!student_model/logs/.gitkeep
+
+.ipynb_checkpoints/
+.DS_Store
+
+# local data and secrets (added 2026-12-07)
+*.db
+logs/
+.streamlit/secrets.toml
+data/transcripts/
+data/external/
+benchmark/results/cache/
+*.log

@@ -1,0 +1,16 @@
+{
+  "dataset": "BeIR/scifact test",
+  "documents": 5183,
+  "queries": 300,
+  "results": {
+    "e5-small": {
+      "model": "intfloat/e5-small-v2",
+      "ndcg@10": 0.6955,
+      "recall@10": 0.8151,
+      "recall@100": 0.931,
+      "mrr@10": 0.6662,
+      "corpus_embedding_seconds": 1100.2,
+      "query_embedding_seconds": 5.5
+    }
+  }
+}

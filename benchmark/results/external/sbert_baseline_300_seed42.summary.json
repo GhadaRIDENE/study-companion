@@ -1,0 +1,43 @@
+{
+  "dataset": "Mohler 300 (seed 42)",
+  "answers": 300,
+  "mae_constant_baseline": 0.94,
+  "models": {
+    "sentence-transformers/all-MiniLM-L6-v2": {
+      "spearman": 0.457,
+      "pearson": 0.466,
+      "qwk_cv_linear": 0.293,
+      "mae_cv_linear": 0.771,
+      "qwk_cosine_x5": 0.254,
+      "mae_cosine_x5": 1.453,
+      "mean_cosine": 0.568,
+      "on_299_judged": {
+        "spearman": 0.455,
+        "pearson": 0.464,
+        "qwk_cv_linear": 0.297,
+        "mae_cv_linear": 0.771,
+        "qwk_cosine_x5": 0.254,
+        "mae_cosine_x5": 1.457,
+        "mean_cosine": 0.569
+      }
+    },
+    "sentence-transformers/all-mpnet-base-v2": {
+      "spearman": 0.45,
+      "pearson": 0.462,
+      "qwk_cv_linear": 0.299,
+      "mae_cv_linear": 0.776,
+      "qwk_cosine_x5": 0.244,
+      "mae_cosine_x5": 1.365,
+      "mean_cosine": 0.59,
+      "on_299_judged": {
+        "spearman": 0.446,
+        "pearson": 0.457,
+        "qwk_cv_linear": 0.293,
+        "mae_cv_linear": 0.777,
+        "qwk_cosine_x5": 0.241,
+        "mae_cosine_x5": 1.368,
+        "mean_cosine": 0.591
+      }
+    }
+  }
+}
