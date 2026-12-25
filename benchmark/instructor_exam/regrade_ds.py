@@ -51,7 +51,7 @@ NEW_EXAMPLES = [
 
 OLD = grade_exam.RESULTS
 NEW = ROOT / "benchmark" / "results" / "instructor_exam_ds"
-MODELS = ("llama3.2:3b", "llama3:8b", "qwen2.5:7b")  # default run: 3B, then 8B; qwen2.5:7b with --models
+MODELS = ("llama3.2:3b", "llama3:8b", "qwen2.5:7b", "qwen2.5:3b")  # default run: 3B, then 8B; qwen2.5:7b with --models
 
 assert mohler_judge.INSTRUCTIONS.count("computer science course") == 1
 mohler_judge.INSTRUCTIONS = mohler_judge.INSTRUCTIONS.replace("computer science course", "data science course")

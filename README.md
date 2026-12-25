@@ -1,7 +1,7 @@
-# Study Companion: code and data
+# Can Small Local LLMs Grade Like the Instructor? Model Choice, Numeric Checks, and Retrieval in a Data Science Course
 
-Code and data for the paper "Study Companion: Local RAG Tutoring and LLM-Based Short-Answer Grading for
-Data Science Education" (anonymous submission).
+Code and data for the paper "Can Small Local LLMs Grade Like the Instructor? Model Choice, Numeric Checks, and
+Retrieval in a Data Science Course" (anonymous submission).
 
 Study Companion has two parts:
 1. a **tutor**: a local retrieval-augmented generation (RAG) assistant that answers course questions from the
@@ -20,7 +20,7 @@ sentence-transformers; the vector store is Qdrant.
 | `benchmark/course_questions.jsonl` | The course benchmark: 286 questions with gold answers, gold slides and question types. `benchmark/parts/` holds the per-lecture source files it is built from. |
 | `benchmark/run_eval.py` | Retrieval and answer evaluation on the benchmark (`reindex.py` builds the frozen evaluation collections). |
 | `benchmark/rag_ablation.py` | Answers with and without retrieval (RQ3). |
-| `benchmark/instructor_exam/` | The 150 instructor-marked exam answers (`answers.jsonl`, `questions.json`) and the grading scripts: `grade_exam.py`, `regrade_ds.py` (data science prompt), `number_check.py`, `pooled_all.py`, `bootstrap_ci.py`, `criterion_ablation.py`, `length_bias.py`, `leniency_tests.py`. |
+| `benchmark/instructor_exam/` | The 150 instructor-marked exam answers (`answers.jsonl`, `questions.json`) and the grading scripts: `grade_exam.py`, `regrade_ds.py` (data science prompt), `number_check.py`, `pooled_all.py`, `paired_bootstrap.py`, `criterion_ablation.py`, `bootstrap_ci.py`, `length_bias.py`, `leniency_tests.py`. |
 | `benchmark/external/` | Mohler short-answer data, SBERT baseline, and BEIR SciFact. |
 | `prompts/` | The prompts for benchmark construction and exam transcription (the judge and tutor prompts are in the code). |
 | `benchmark/results/` | Outputs of the runs reported in the paper (no figures are included). |
@@ -41,7 +41,7 @@ mark. No student names and no exam photographs are included.
 python -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt      # Windows: .venv\Scripts\python.exe
 python -m spacy download en_core_web_sm
-ollama pull llama3.2:1b && ollama pull llama3.2:3b && ollama pull llama3:8b && ollama pull qwen2.5:7b
+ollama pull llama3.2:1b && ollama pull llama3.2:3b && ollama pull llama3:8b && ollama pull qwen2.5:3b && ollama pull qwen2.5:7b
 ```
 
 Set `QDRANT_URL` and `QDRANT_API_KEY` (see `.env.example`). All commands below are run from the project root.
@@ -52,15 +52,21 @@ Set `QDRANT_URL` and `QDRANT_API_KEY` (see `.env.example`). All commands below a
 
 ```bash
 python benchmark/instructor_exam/regrade_ds.py                        # 3B, then 8B (data science prompt, number check)
+python benchmark/instructor_exam/regrade_ds.py --models qwen2.5:3b    # Qwen 2.5 3B
 python benchmark/instructor_exam/regrade_ds.py --models qwen2.5:7b    # Qwen 2.5 7B
 python benchmark/instructor_exam/grade_exam.py --grader rubric --llm llama3.2:1b   # 1B rubric baseline
-python benchmark/instructor_exam/paper_results.py                    # prints the Section 5 and Appendix tables
 ```
 
-`paper_results.py` needs no model: it reads the judge outputs in `benchmark/results/instructor_exam_ds/` (already
-included) and prints the main table, the per-set tables, the paired bootstrap differences, the leniency numbers,
-the criterion ablation and the exam data statistics. `pooled_all.py` writes the same pooled numbers to
-`pooled_all.json`. Each run resumes where it stopped. Seeds, temperature (0.3) and two runs per answer are fixed in
+The tables are computed from the stored judge outputs in `benchmark/results/instructor_exam_ds/` (already
+included), without any model call. Run these from the project root:
+
+| Script | Reproduces |
+|---|---|
+| `python benchmark/instructor_exam/pooled_all.py` | Table 6 (Spearman with 95% CI, QWK, MAE, weak and mean scores for every grader, with and without the check) and Table 8 (Spearman per exam set, printed under each grader). Also writes `pooled_all.json`. |
+| `python benchmark/instructor_exam/paired_bootstrap.py` | The paired bootstrap differences in Sections 5.2 and 5.3 (model size, model family and effect of the numeric check; 2,000 resamples, seed 0). |
+| `python benchmark/instructor_exam/criterion_ablation.py correctness` (also `completeness`, `relevance`) | Table 12 (scores from a single criterion, with the numeric check). The "mean of 3" rows are the `_numcheck` rows of Table 6. |
+
+Each grading run resumes where it stopped. Seeds, temperature (0.3) and two runs per answer are fixed in
 `benchmark/external/mohler_judge.py`. The judge prompt is built in that file; the three data science examples
 are in `regrade_ds.py` (`python benchmark/instructor_exam/regrade_ds.py --check` prints the full prompt).
 Model outputs: `benchmark/results/instructor_exam_ds/`. The number check is in `number_check.py` and is applied

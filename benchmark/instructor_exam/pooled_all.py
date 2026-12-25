@@ -1,10 +1,9 @@
-"""
-All instructor-marked answers together (one pooled test), for every grader with and without the number check.
-Each answer is put on the same scale: % of its maximum (midterm 1 papers /10 with the professor's points per part,
-midterm 2 answers /5, gradient descent /10, cluster /7, topic /10, text classification /20). Quiz 1 is excluded.
-Metrics: Spearman and Pearson on %, QWK on 0-10 levels (% / 10, rounded), MAE in %, 95% bootstrap CI
-(2,000 resamples of answers), mean of the per-exam Spearman (ranking inside each exam only), weak answers (<50%).
-Run from the project root: python benchmark/instructor_exam/pooled_all.py
+"""Pooled agreement with the instructor over all exam sets, for every grader with and without the numeric
+post-check. Each answer is put on the same scale, % of its maximum (Midterm 1 /10, Midterm 2 /5,
+gradient descent /10, cluster evaluation /7, topic modeling /10, text classification /20).
+Metrics: Spearman and Pearson on %, QWK on 0-10 levels (% / 10, rounded), MAE in percentage points,
+95% bootstrap CI (2,000 resamples of answers, seed 0), per-exam Spearman, mean score of weak answers (<50%).
+Called by regrade_ds.py; run directly it uses the run names in RUNS.
 """
 import json
 import sys
@@ -17,9 +16,9 @@ from sklearn.metrics import cohen_kappa_score
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from grade_exam import RESULTS, WEIGHTS, load, paper_scores  # noqa: E402
 
-RUNS = ["judge_llama3-8b_ds", "judge_llama3-8b_ds_numcheck", "judge_llama3.2-3b_ds", "judge_llama3.2-3b_ds_numcheck",
-        "judge_qwen2.5-7b_ds", "judge_qwen2.5-7b_ds_numcheck",
-        "rubric_llama3.2-1b_v2", "rubric_llama3.2-1b_v2_numcheck"]
+RESULTS = RESULTS.parent / "instructor_exam_ds"
+RUNS = [f"judge_{m}_ds{s}" for m in ("llama3.2-3b", "llama3-8b", "qwen2.5-7b", "qwen2.5-3b") for s in ("", "_numcheck")] + \
+       ["rubric_llama3.2-1b_v2", "rubric_llama3.2-1b_v2_numcheck"]
 
 
 def main() -> int:
